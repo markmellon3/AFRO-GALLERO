@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amara Visuals — Contemporary Art Gallery</title>
+   <!-- Favicon -->
+<link rel="icon" type="image/webp" sizes="16x16" href="https://ik.imagekit.io/s95tumxuk/IMG_1260.jpeg">
+<link rel="icon" type="image/webp" sizes="32x32" href="https://ik.imagekit.io/s95tumxuk/IMG_1260.jpeg">
+<link rel="icon" type="image/webp" sizes="96x96" href="https://ik.imagekit.io/s95tumxuk/IMG_1260.jpeg">
+<link rel="apple-touch-icon" sizes="180x180" href="https://ik.imagekit.io/s95tumxuk/IMG_1260.jpeg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!-- Firebase SDK (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <span class="logo-dot"></span>
+        Amara Visuals
+      </a>
+      
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active" data-page="home">Home</a>
+        <a href="#gallery" class="nav-link" data-page="gallery">Gallery</a>
+        <a href="#artist" class="nav-link" data-page="artist">Artist</a>
+      </div>
+
+      <div class="nav-actions">
+        
+        <!-- Language Selector -->
+        <div class="nav-dropdown" id="langDropdown">
+          <button class="nav-icon-btn" title="Change Language" aria-label="Change Language">
+            <i data-lucide="globe" style="width:20px;height:20px;"></i>
+          </button>
+          <div class="dropdown-menu">
+            <button class="dropdown-item active" data-lang="en">English</button>
+            <button class="dropdown-item" data-lang="sw">Swahili</button>
+            <button class="dropdown-item" data-lang="fr">Français</button>
+            <button class="dropdown-item" data-lang="lg">Luganda</button>
+          </div>
+        </div>
+
+        <!-- Currency Selector -->
+        <div class="nav-dropdown" id="currDropdown">
+          <button class="nav-icon-btn nav-curr-btn" title="Change Currency" aria-label="Change Currency">
+            <span id="currSymbol">UGX</span>
+          </button>
+          <div class="dropdown-menu">
+            <button class="dropdown-item active" data-curr="UGX">UGX (Shilling)</button>
+            <button class="dropdown-item" data-curr="USD">USD (Dollar)</button>
+            <button class="dropdown-item" data-curr="EUR">EUR (Euro)</button>
+            <button class="dropdown-item" data-curr="GBP">GBP (Pound)</button>
+            <button class="dropdown-item" data-curr="KES">KES (Kenyan Shilling)</button>
+          </div>
+        </div>
+
+        <button class="nav-icon-btn" id="favNavBtn" title="Favorites" aria-label="View favorites">
+          <i data-lucide="heart" class="icon-heart"></i>
+          <span class="fav-badge" id="favBadge">0</span>
+        </button>
+        
+        <button class="nav-icon-btn" id="darkModeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+          <i data-lucide="sun" class="icon-sun"></i>
+          <i data-lucide="moon" class="icon-moon"></i>
+        </button>
+       
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== MOBILE OVERLAY ========== -->
+  <div class="nav-overlay" id="navOverlay"></div>
+
+<!-- ========== HOME PAGE ========== -->
+<section id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-bg">
+      
+      <!-- DYNAMIC HERO SLIDER (Populated by Firebase JS) -->
+      <div class="hero-slider" id="heroSlider">
+        <!-- Slides are injected here automatically via script.js -->
+      </div>
+      
+      <!-- Dark Overlay to ensure text pops against images -->
+      <div class="hero-overlay"></div>
+      
+      <!-- Your existing shapes and grain -->
+      <div class="hero-shape hero-shape-1"></div>
+      <div class="hero-shape hero-shape-2"></div>
+      <div class="hero-shape hero-shape-3"></div>
+      <div class="hero-grain"></div>
+    </div>
+    
+    <div class="hero-content">
+      <p class="hero-tag reveal" data-i18n="contemporary_art">Contemporary Art</p>
+      <h1 class="hero-title reveal" style="transition-delay:0.1s">Amara<br><span class="hero-title-accent">Visuals</span></h1>
+      <p class="hero-subtitle reveal" style="transition-delay:0.2s" data-i18n="hero_subtitle">Exploring the boundaries of color, form, and emotion through acrylic, mixed media, and digital composition.</p>
+      <div class="hero-actions reveal" style="transition-delay:0.3s">
+        <a href="#gallery" class="btn btn-primary" data-i18n="explore_gallery">Explore Gallery</a>
+        <a href="#artist" class="btn btn-outline" data-i18n="meet_artist">Meet the Artist</a>
+      </div>
+    </div>
+    
+    <div class="hero-scroll-indicator reveal" style="transition-delay:0.5s">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+  
+  <div class="section featured-section">
+    <div class="section-header reveal">
+      <span class="section-tag" data-i18n="curated_selection">Curated Selection</span>
+      <h2 class="section-title" data-i18n="featured_works">Featured Works</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="featured-grid" id="featuredGrid"></div>
+    <div class="section-cta reveal">
+      <a href="#gallery" class="btn btn-primary" data-i18n="view_full_gallery">View Full Gallery</a>
+    </div>
+  </div>
+  
+  <div class="stats-strip reveal">
+    <div class="stat-item">
+      <span class="stat-number" id="statArtworks">0</span>
+      <span class="stat-label" data-i18n="artworks">Artworks</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-number">8+</span>
+      <span class="stat-label" data-i18n="years_creating">Years Creating</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-number">50+</span>
+      <span class="stat-label" data-i18n="collectors">Collectors</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-number">12</span>
+      <span class="stat-label" data-i18n="exhibitions">Exhibitions</span>
+    </div>
+  </div>
+  
+<div class="cta-section reveal">
+  <div class="cta-inner">
+    <h2 data-i18n="interested_piece">Interested in a Piece?</h2>
+    <p data-i18n="cta_description">Every artwork is an original. Reach out to discuss availability, commissions, or exhibitions.</p>
+    <div style="display:flex;gap:0.85rem;flex-wrap:wrap;justify-content:center;margin-top:2rem;">
+      <a href="https://wa.me/256700000000?text=Hello%2C%20I%27m%20interested%20in%20your%20artwork." target="_blank" rel="noopener" class="btn btn-primary btn-whatsapp" data-i18n="contact_whatsapp">
+        <i data-lucide="message-circle" style="width:20px;height:20px;"></i>
+        Contact via WhatsApp
+      </a>
+      <button type="button" id="openMsgPanelBtn" class="btn btn-outline-accent">
+        <i data-lucide="send" style="width:20px;height:20px;"></i>
+        Message Artist
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Slide-out Message Panel -->
+<div id="msgOverlay" class="msg-overlay" aria-hidden="true"></div>
+<aside id="msgPanel" class="msg-panel" role="dialog" aria-modal="true" aria-label="Message the artist">
+  <div class="msg-panel-header">
+    <h3><i data-lucide="pen-line" style="width:20px;height:20px;"></i> Send a Message</h3>
+    <button type="button" id="closeMsgPanelBtn" class="msg-close-btn" aria-label="Close panel">
+      <i data-lucide="x" style="width:22px;height:22px;"></i>
+    </button>
+  </div>
+  <form id="msgForm" class="msg-form" novalidate>
+    <div class="msg-field">
+      <label for="msgName">Full Name</label>
+      <input type="text" id="msgName" class="msg-input" placeholder="Your full name" required autocomplete="name">
+    </div>
+    <div class="msg-field">
+      <label for="msgEmail">Email Address</label>
+      <input type="email" id="msgEmail" class="msg-input" placeholder="you@example.com" required autocomplete="email">
+    </div>
+    <div class="msg-field">
+      <label for="msgContact">Phone / Contact</label>
+      <input type="tel" id="msgContact" class="msg-input" placeholder="+256 700 000 000" autocomplete="tel">
+    </div>
+    <div class="msg-field">
+      <label for="msgText">Your Message</label>
+      <textarea id="msgText" class="msg-input msg-textarea" rows="5" placeholder="Tell the artist what you're interested in..." required></textarea>
+    </div>
+    <div id="msgError" class="msg-error hidden"></div>
+    <button type="submit" id="msgSubmitBtn" class="btn btn-primary btn-full msg-submit-btn">
+      <span class="btn-text">Send Message</span>
+      <span class="btn-loader hidden"><div class="spinner"></div></span>
+    </button>
+  </form>
+</aside>
+</section>
+
+
+
+  <!-- ========== GALLERY PAGE ========== -->
+  <section id="page-gallery" class="page">
+    <div class="page-header">
+      <span class="section-tag reveal">Browse Collection</span>
+      <h1 class="page-title reveal" style="transition-delay:0.1s">The Gallery</h1>
+      <p class="page-desc reveal" style="transition-delay:0.2s">Discover original artworks spanning various mediums and styles.</p>
+    </div>
+
+    <div class="gallery-controls reveal" style="transition-delay:0.3s">
+      <div class="search-bar">
+        <i data-lucide="search" style="width:18px;height:18px;color:var(--muted);"></i>
+        <input type="text" id="searchInput" placeholder="Search by title or category..." aria-label="Search artworks">
+      </div>
+      <div class="filter-group">
+        <div class="filter-select-wrap">
+          <select id="categoryFilter" aria-label="Filter by category">
+            <option value="">All Categories</option>
+            <option value="Paintings">Painting</option>
+            <option value="Drawing">Drawing</option>
+            <option value="Digital Art">Digital Art</option>
+            <option value="Photography">Photography</option>
+            <option value="Mixed Media">Mixed Media</option>
+            <option value="Sculptures">Sculpture</option>
+            <option value="Print">Print</option>
+            <option value="Other">Other</option>
+            <option value="Textiles">Textiles</option>
+          </select>
+        </div>
+        <div class="filter-select-wrap">
+          <select id="sortFilter" aria-label="Sort artworks">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="title-az">Title: A to Z</option>
+          </select>
+        </div>
+        <div class="price-range">
+          <input type="number" id="priceMin" placeholder="Min price" min="0" aria-label="Minimum price">
+          <span>—</span>
+          <input type="number" id="priceMax" placeholder="Max price" min="0" aria-label="Maximum price">
+        </div>
+      </div>
+      <div class="category-pills" id="categoryPills">
+        <button class="pill active" data-cat="">All</button>
+        <button class="pill" data-cat="Paintings">Painting</button>
+        <button class="pill" data-cat="Drawing">Drawing</button>
+        <button class="pill" data-cat="Digital Art">Digital Art</button>
+        <button class="pill" data-cat="Photography">Photography</button>
+        <button class="pill" data-cat="Mixed Media">Mixed Media</button>
+        <button class="pill" data-cat="Sculptures">Sculpture</button>
+        <button class="pill" data-cat="Textiles">Textiles</button>
+      </div>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+    <div class="gallery-empty hidden" id="galleryEmpty">
+      <i data-lucide="image-off" style="width:48px;height:48px;color:var(--muted);"></i>
+      <p>No artworks match your search criteria.</p>
+    </div>
+  </section>
+
+  <!-- ========== ARTIST PAGE ========== -->
+  <section id="page-artist" class="page">
+    <div class="artist-hero">
+      <div class="artist-hero-bg">
+        <div class="hero-shape hero-shape-1"></div>
+        <div class="hero-grain"></div>
+      </div>
+      <div class="artist-hero-content reveal">
+        <div class="artist-photo-wrap">
+          <img src="https://picsum.photos/seed/amaraportrait/400/500.jpg" alt="Amara - Artist Portrait" class="artist-photo" loading="lazy">
+        </div>
+        <div class="artist-info">
+          <span class="section-tag">About the Artist</span>
+          <h1 class="artist-name">Amara Nakamya</h1>
+          <p class="artist-tagline">Contemporary Visual Artist — Kampala, Uganda</p>
+          <p class="artist-bio">
+            Amara Nakamya is a multidisciplinary artist whose work explores the intersection of cultural heritage and modern identity. Working primarily with acrylics and mixed media, her pieces are characterized by bold color palettes, textured surfaces, and deeply personal narratives drawn from East African life.
+          </p>
+          <p class="artist-bio">
+            With over eight years of practice and exhibitions across Uganda, Kenya, and Tanzania, Amara's work has been acquired by private collectors and featured in regional art fairs. Her process is intuitive — each piece begins as a conversation between memory and material.
+          </p>
+          <div class="artist-socials">
+            <a href="#" class="social-link" aria-label="Instagram"><i data-lucide="instagram" style="width:20px;height:20px;"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter"><i data-lucide="twitter" style="width:20px;height:20px;"></i></a>
+            <a href="#" class="social-link" aria-label="Facebook"><i data-lucide="facebook" style="width:20px;height:20px;"></i></a>
+            <a href="https://wa.me/256700000000" target="_blank" rel="noopener" class="social-link" aria-label="WhatsApp"><i data-lucide="message-circle" style="width:20px;height:20px;"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section artist-highlights">
+      <div class="section-header reveal">
+        <span class="section-tag">Portfolio</span>
+        <h2 class="section-title">Selected Highlights</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="highlights-grid" id="highlightsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========== FAVORITES PAGE ========== -->
+  <section id="page-favorites" class="page">
+    <div class="page-header">
+      <span class="section-tag reveal">Your Selection</span>
+      <h1 class="page-title reveal" style="transition-delay:0.1s" data-i18n="favorites">Favorites</h1>
+      <p class="page-desc reveal" style="transition-delay:0.2s">Artworks you've saved for later.</p>
+    </div>
+    <div class="gallery-grid" id="favoritesGrid"></div>
+    <div class="gallery-empty hidden" id="favoritesEmpty">
+      <i data-lucide="heart" style="width:48px;height:48px;color:var(--muted);"></i>
+      <p>You haven't saved any favorites yet.</p>
+      <a href="#gallery" class="btn btn-outline" style="margin-top:1rem;">Browse Gallery</a>
+    </div>
+  </section>
+
+  <!-- ========== ADMIN LOGIN PAGE ========== -->
+  <section id="page-admin-login" class="page">
+    <div class="auth-wrapper">
+      <div class="auth-card reveal">
+        <div class="auth-header">
+          <span class="logo-dot"></span>
+          <h2>Admin Access</h2>
+          <p>Sign in to manage your gallery.</p>
+        </div>
+        <form id="loginForm" class="auth-form">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" required placeholder="admin@email.com" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="loginPassword" required placeholder="Enter password" autocomplete="current-password">
+              <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                <i data-lucide="eye" style="width:18px;height:18px;"></i>
+              </button>
+            </div>
+          </div>
+          <div class="form-error hidden" id="loginError"></div>
+          <button type="submit" class="btn btn-primary btn-full" id="loginBtn">
+            <span class="btn-text">Sign In</span>
+            <span class="btn-loader hidden"><span class="spinner"></span></span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ADMIN DASHBOARD ========== -->
+  <section id="page-admin" class="page">
+    <div class="admin-header">
+      <div>
+        <h1 class="admin-title">Dashboard</h1>
+        <p class="admin-subtitle">Manage your artworks</p>
+      </div>
+      <button class="btn btn-outline" id="logoutBtn">
+        <i data-lucide="log-out" style="width:16px;height:16px;"></i>
+        Sign Out
+      </button>
+    </div>
+
+    <div class="admin-stats reveal">
+      <div class="admin-stat-card">
+        <i data-lucide="image" style="width:24px;height:24px;color:var(--accent);"></i>
+        <div>
+          <span class="admin-stat-num" id="adminTotalArtworks">0</span>
+          <span class="admin-stat-label">Total Artworks</span>
+        </div>
+      </div>
+      <div class="admin-stat-card">
+        <i data-lucide="layers" style="width:24px;height:24px;color:var(--accent);"></i>
+        <div>
+          <span class="admin-stat-num" id="adminTotalCategories">0</span>
+          <span class="admin-stat-label">Categories</span>
+        </div>
+      </div>
+      <div class="admin-stat-card">
+        <i data-lucide="trending-up" style="width:24px;height:24px;color:var(--accent);"></i>
+        <div>
+          <span class="admin-stat-num" id="adminTotalValue">UGX 0</span>
+          <span class="admin-stat-label">Total Value <button type="button" id="totalValueToggle" class="value-currency-toggle" title="Switch currency">UGX</button></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-upload-section reveal" style="transition-delay:0.1s">
+      <h3 class="admin-section-title" id="uploadSectionTitle">
+        <i data-lucide="plus-circle" style="width:20px;height:20px;"></i>
+        Upload New Artwork
+      </h3>
+      <form id="uploadForm" class="admin-form">
+        <input type="hidden" id="editArtworkId" value="">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="artArtistName">Artist Name</label>
+            <input type="text" id="artArtistName" required placeholder="e.g. Amara Nakamya" value="Amara Nakamya">
+          </div>
+          <div class="form-group">
+            <label for="artTitle">Title</label>
+            <input type="text" id="artTitle" required placeholder="e.g. Sunset Dream">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="artImages">Image URLs (One per line)</label>
+          <textarea id="artImages" rows="4" required placeholder="https://example.com/image1.jpg&#10;https://example.com/image2.jpg&#10;Paste up to 10 images, one per line..."></textarea>
+          <div class="url-preview-wrap hidden" id="urlPreviewWrap">
+            <img id="urlPreviewImg" src="" alt="Preview" class="url-preview-img">
+            <button type="button" class="url-preview-remove" id="removeUrlPreview" aria-label="Clear image">
+              <i data-lucide="x" style="width:14px;height:14px;"></i>
+            </button>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="artPrice">Price</label>
+            <div style="display:flex;gap:0;">
+              <select id="artCurrency" class="form-control" style="width:auto;min-width:85px;border-radius:var(--radius-sm, 6px) 0 0 var(--radius-sm, 6px);border-right:none;font-weight:600;font-size:0.85rem;cursor:pointer;">
+                <option value="UGX" selected>UGX</option>
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+                <option value="KES">KES</option>
+              </select>
+              <input type="number" id="artPrice" required placeholder="e.g. 200000" min="0" style="border-radius:0 var(--radius-sm, 6px) var(--radius-sm, 6px) 0;">
+            </div>
+            <span id="rateHint" class="rate-hint" style="font-size:0.72rem;color:var(--muted);margin-top:0.3rem;display:block;"></span>
+          </div>
+          <div class="form-group">
+            <label for="artCategory">Category</label>
+            <select id="artCategory" required>
+              <option value="">Select category</option>
+              <option value="Paintings">Painting</option>
+              <option value="Drawing">Drawing</option>
+              <option value="Digital Art">Digital Art</option>
+              <option value="Photography">Photography</option>
+              <option value="Mixed Media">Mixed Media</option>
+              <option value="Sculptures">Sculpture</option>
+              <option value="Print">Print</option>
+              <option value="Other">Other</option>
+              <option value="Textiles">Textiles</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="artDescription">Description</label>
+          <textarea id="artDescription" rows="3" required placeholder="Describe the artwork..."></textarea>
+        </div>
+        <div class="form-error hidden" id="uploadError"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="uploadBtn">
+            <span class="btn-text">Save Artwork</span>
+            <span class="btn-loader hidden"><span class="spinner"></span></span>
+          </button>
+          <button type="button" class="btn btn-outline hidden" id="cancelEditBtn">Cancel Edit</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="admin-manage reveal" style="transition-delay:0.2s">
+      <h3 class="admin-section-title">
+        <i data-lucide="grid-3x3" style="width:20px;height:20px;"></i>
+        Manage Artworks
+      </h3>
+      <div class="admin-artwork-list" id="adminArtworkList"></div>
+      <div class="gallery-empty hidden" id="adminEmpty">
+        <i data-lucide="image" style="width:48px;height:48px;color:var(--muted);"></i>
+        <p>No artworks uploaded yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ARTWORK DETAIL MODAL ========== -->
+  <div class="modal-overlay" id="artworkModal">
+    <div class="modal-container" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Close">
+        <i data-lucide="x" style="width:24px;height:24px;"></i>
+      </button>
+      <div class="modal-body">
+        <div class="modal-image-wrap">
+          <img id="modalImage" src="" alt="" loading="lazy">
+        </div>
+        <div class="modal-details">
+          <span class="modal-category" id="modalCategory"></span>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <p class="modal-artist" id="modalArtist"></p>
+          <p class="modal-price" id="modalPrice" data-base-price="0" data-base-currency="UGX"></p>
+          <div class="modal-divider"></div>
+          <p class="modal-desc" id="modalDesc"></p>
+          <p class="modal-date" id="modalDate"></p>
+          <div class="modal-actions">
+            <a href="#" class="btn btn-primary btn-order-form" id="modalOrderForm" style="display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-bottom:0.75rem;">
+  <i data-lucide="shopping-bag" style="width:18px;height:18px;"></i>
+  Order via Form
+</a>
+<!-- ═══ Order Form Modal ═══ -->
+<div id="orderFormModal" class="ofm-overlay" role="dialog" aria-modal="true">
+  <div class="ofm-box">
+    <div class="ofm-head">
+      <h3><i data-lucide="shopping-bag" style="width:20px;height:20px;color:var(--accent);"></i> Place Your Order</h3>
+      <button type="button" id="ofmClose" class="btn-icon" aria-label="Close"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
+    </div>
+
+    <div id="ofmArtCard" class="ofm-art-card">
+      <img id="ofmArtImg" src="" alt="">
+      <div class="ofm-art-info">
+        <h4 id="ofmArtTitle" style="margin:0;"></h4>
+        <span class="ofm-art-price" id="ofmArtPrice"></span>
+        <span class="ofm-art-cat" id="ofmArtCat"></span>
+      </div>
+    </div>
+
+    <form id="orderClientForm">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+        <div class="ofm-field">
+          <label for="ofmName">Full Name <span style="color:var(--danger);">*</span></label>
+          <input type="text" id="ofmName" class="ofm-input" placeholder="John Doe" required autocomplete="name">
+        </div>
+        <div class="ofm-field">
+          <label for="ofmEmail">Email Address <span style="color:var(--danger);">*</span></label>
+          <input type="email" id="ofmEmail" class="ofm-input" placeholder="john@example.com" required autocomplete="email">
+        </div>
+      </div>
+      <div class="ofm-field">
+        <label for="ofmPhone">Phone Number</label>
+        <div style="position:relative;">
+          <span style="position:absolute;left:0.7rem;top:50%;transform:translateY(-50%);color:var(--muted);font-size:0.82rem;pointer-events:none;display:flex;align-items:center;gap:0.3rem;"><i data-lucide="phone" style="width:15px;height:15px;"></i></span>
+          <input type="tel" id="ofmPhone" class="ofm-input" style="padding-left:2.4rem;" placeholder="0771234567" autocomplete="tel">
+        </div>
+        <span style="font-size:0.7rem;color:var(--muted);margin-top:0.25rem;display:block;">Format: 0771234567</span>
+      </div>
+      <div class="ofm-field">
+        <label for="ofmMessage">Message (optional)</label>
+        <textarea id="ofmMessage" class="ofm-textarea" rows="3" placeholder="I'm interested in this piece. Is it still available?"></textarea>
+      </div>
+
+      <div id="ofmError" class="ofm-error hidden"></div>
+
+      <button type="submit" id="ofmSubmit" class="ofm-submit-btn">
+        <span class="btn-text"><i data-lucide="send" style="width:16px;height:16px;"></i> Submit Order</span>
+        <span class="btn-loader hidden"><div class="spinner"></div></span>
+      </button>
+
+      <p style="margin-top:0.85rem;text-align:center;font-size:0.78rem;color:var(--muted);line-height:1.5;">
+        Or reach out directly:<br>
+        <a href="#" id="ofmWaFallback" target="_blank" rel="noopener" style="color:#25d366;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:0.3rem;"><i data-lucide="message-circle" style="width:14px;height:14px;"></i> WhatsApp</a>
+      </p>
+    </form>
+  </div>
+</div>
+            <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-whatsapp btn-full" id="modalWhatsapp">
+              <i data-lucide="message-circle" style="width:18px;height:18px;"></i>
+              Buy via WhatsApp
+            </a>
+            <div class="modal-secondary-actions">
+              <button class="btn btn-icon" id="modalFavBtn" aria-label="Add to favorites">
+                <i data-lucide="heart" style="width:18px;height:18px;"></i>
+              </button>
+              <button class="btn btn-icon" id="modalShareBtn" aria-label="Share artwork">
+                <i data-lucide="share-2" style="width:18px;height:18px;"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== DELETE CONFIRMATION MODAL ========== -->
+  <div class="modal-overlay modal-sm" id="deleteModal">
+    <div class="modal-confirm" role="dialog" aria-modal="true">
+      <i data-lucide="alert-triangle" style="width:40px;height:40px;color:var(--danger);"></i>
+      <h3>Delete Artwork?</h3>
+      <p>This action cannot be undone. The artwork will be permanently removed.</p>
+      <div class="modal-confirm-actions">
+        <button class="btn btn-outline" id="cancelDeleteBtn">Cancel</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn">
+          <span class="btn-text">Delete</span>
+          <span class="btn-loader hidden"><span class="spinner"></span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST CONTAINER ========== -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- ========== BACK TO TOP ========== -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">
+    <i data-lucide="chevron-up" style="width:20px;height:20px;"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
